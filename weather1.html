@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Document</title>
+    <style>
+      .flex {
+        display: flex;
+        justify-content: space-around;
+        width: 20%;
+        border: 1px solid gray;
+        border-radius: 20px;
+        padding: 10px;
+      }
+      img {
+        width: 100px;
+        height: 100px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="flex">
+      <div>
+        <h1 id="name"></h1>
+        <h2 id="region"></h2>
+        <p id="temp"></p>
+        <p id="humidity"></p>
+      </div>
+      <div>
+        <!-- Fixed Sun Image -->
+        <img
+          id="icon"
+          src="https://cdn-icons-png.flaticon.com/512/869/869869.png"
+          alt="sun icon"
+        />
+      </div>
+    </div>
+
+    <script>
+      fetch(
+        "https://api.weatherapi.com/v1/current.json?q=Mumbai&key=1362db2d4e0b449c86392904260403",
+      )
+        .then((response) => response.json())
+        .then((data) => {
+          document.getElementById("name").textContent = data.location.name;
+          document.getElementById("region").textContent =
+            data.location.region + ", " + data.location.country;
+          document.getElementById("temp").textContent =
+            "Temperature: " + data.current.temp_c;
+          document.getElementById("humidity").textContent =
+            "Humidity: " + data.current.humidity;
+        })
+        .catch((error) => {
+          console.log("Error:", error);
+        });
+    </script>
+  </body>
+</html>
